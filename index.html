@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microgrid Energy Monitoring System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Microgrid Energy Monitoring System</h1>
+            <div class="status-indicator">
+                <span class="status-dot active"></span>
+                <span id="connection-status">Connected to Arduino</span>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">☀️</div>
+                <div class="stat-info">
+                    <h3>Solar Generation</h3>
+                    <p class="stat-value" id="solar-value">0.00 kW</p>
+                    <p class="stat-change" id="solar-change">+0.0%</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔌</div>
+                <div class="stat-info">
+                    <h3>Consumption</h3>
+                    <p class="stat-value" id="consumption-value">0.00 kW</p>
+                    <p class="stat-change" id="consumption-change">+0.0%</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-info">
+                    <h3>Net Energy</h3>
+                    <p class="stat-value" id="net-value">0.00 kW</p>
+                    <p class="stat-change" id="net-change">Exporting</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💚</div>
+                <div class="stat-info">
+                    <h3>System Health</h3>
+                    <p class="stat-value" id="health-value">100%</p>
+                    <p class="stat-change" id="health-status">Optimal</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h2>Solar Generation (kW)</h2>
+                <canvas id="solar-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Energy Consumption (kW)</h2>
+                <canvas id="consumption-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>System Health Metrics</h2>
+                <canvas id="health-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Energy Balance</h2>
+                <canvas id="balance-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <h2>System Details</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Voltage:</label>
+                    <span id="voltage">0.0 V</span>
+                </div>
+                <div class="detail-item">
+                    <label>Current:</label>
+                    <span id="current">0.0 A</span>
+                </div>
+                <div class="detail-item">
+                    <label>Frequency:</label>
+                    <span id="frequency">0.0 Hz</span>
+                </div>
+                <div class="detail-item">
+                    <label>Temperature:</label>
+                    <span id="temperature">0.0°C</span>
+                </div>
+                <div class="detail-item">
+                    <label>Battery Level:</label>
+                    <span id="battery">0%</span>
+                </div>
+                <div class="detail-item">
+                    <label>Last Update:</label>
+                    <span id="last-update">--:--:--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
